@@ -23,4 +23,5 @@ def create_tables() -> None:
 
 
 def get_session() -> Session:
+    create_tables()
     return SessionLocal()

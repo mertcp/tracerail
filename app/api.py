@@ -23,7 +23,18 @@ app = FastAPI(
     version="0.1.0",
 )
 
+def ensure_demo():
+    create_tables()
+    session = get_session()
+    try:
+        if session.query(Train).count() == 0:
+            seed(session)
+    finally:
+        session.close()
+
+
 def session_scope():
+    ensure_demo()
     session = get_session()
     try:
         yield session
@@ -33,13 +44,7 @@ def session_scope():
 
 @app.on_event("startup")
 def startup():
-    create_tables()
-    session = get_session()
-    try:
-        if session.query(Train).count() == 0:
-            seed(session)
-    finally:
-        session.close()
+    ensure_demo()
 
 
 def _asset(component):
