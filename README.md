@@ -28,6 +28,17 @@ python -m venv .venv
 
 Open http://127.0.0.1:8000/
 
+The demo stores the synthetic fleet in SQLite under `data/`. No paid database is required. Set `OPENAI_API_KEY` only if you want the live model draft; otherwise TraceRail writes the same recommendation from the measurements.
+
+## Container (for a later host)
+
+```bash
+docker build -t tracerail .
+docker run --rm -p 8000:8000 tracerail
+```
+
+The process listens on `PORT` (default 8000) and seeds the fleet on first start. Do not publish a public URL until hosting is approved.
+
 ---
 
 ## Signals (demo limits, not OEM specs)
