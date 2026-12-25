@@ -30,6 +30,8 @@ Open http://127.0.0.1:8000/
 
 The demo stores the synthetic fleet in SQLite under `data/`. No paid database is required. Set `OPENAI_API_KEY` only if you want the live model draft; otherwise TraceRail writes the same recommendation from the measurements.
 
+A synthetic depot archive of past work notes sits in `app/archive.py`. By default TraceRail ranks those notes against the open asset (local TF-IDF) and shows the closest lines on the maintenance draft. Set `TRACERAIL_RAG=0` to skip the scan. `GET /archive` reports whether the scan is on.
+
 ## Container (for a later host)
 
 ```bash
@@ -58,7 +60,7 @@ The process listens on `PORT` (default 8000) and seeds the fleet on first start.
 
 ```
 telemetry → FastAPI + SQLite → health & delay risk → fleet UI
-                          ↘ maintenance draft (LLM if OPENAI_API_KEY)
+                          ↘ archive scan (optional TF-IDF) → maintenance draft (LLM if OPENAI_API_KEY)
 ```
 
 Production story in conversation: Azure-hosted API with depot ingest. This repo is a single container-friendly demo.
@@ -78,6 +80,7 @@ curl -s http://127.0.0.1:8000/fleet | python3 -m json.tool | head -30
 curl -s -X POST http://127.0.0.1:8000/assets/<ID>/readings \
   -H 'content-type: application/json' \
   -d '{"metric":"motor_current_a","value":4.2}'
+curl -s http://127.0.0.1:8000/archive
 curl -s -X POST http://127.0.0.1:8000/assets/<ID>/recommend
 ```
 

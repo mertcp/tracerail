@@ -14,6 +14,7 @@ import urllib.error
 import urllib.request
 
 from app.maintenance_plan import action_text
+from app.rag import retrieve
 from app.scoring import SIGNALS, assess
 
 WINDOWS = ("tonight", "within 3 days", "before the next exam")
@@ -72,6 +73,7 @@ def brief(component):
         "if_wait_delay_minutes": component.if_wait_delay_minutes,
         "next_exam_at": component.next_exam_at.isoformat() if component.next_exam_at else None,
         "recent_events": events,
+        "past_notes": retrieve(component),
     }
 
 
@@ -114,6 +116,8 @@ def draft_from_llm(component):
                     "You plan railway maintenance from sensor readings. "
                     "The component did not say it is healthy or that it needs work. "
                     "Review the measurements against normal and limit, plus the delay-risk numbers. "
+                    "If past_notes are present, use only those archive lines that describe a similar fault. "
+                    "Do not invent archive entries. "
                     "Decide the maintenance needed in the upcoming days. "
                     "Reply with JSON keys action, window, delay_minutes_avoided, confidence. "
                     "window must be tonight, within 3 days, or before the next exam. "
