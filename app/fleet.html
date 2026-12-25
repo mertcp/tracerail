@@ -471,6 +471,11 @@
       padding-top: 16px;
       border-top: 1px solid var(--border);
     }
+    .past-notes {
+      margin: 6px 0 0;
+      padding-left: 1.15rem;
+    }
+    .past-notes li { margin: 0 0 8px; }
     .api-frame-wrap {
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
@@ -645,6 +650,22 @@
       drawMaintenanceDrafts(id);
     }
 
+    function pastNotes(row) {
+      if (!row.archive_scan) {
+        return "<div class=\"draft-section\"><h4>Past work notes</h4><p class=\"muted\">Archive scan is off.</p></div>";
+      }
+      var notes = row.past_notes || [];
+      if (!notes.length) {
+        return "<div class=\"draft-section\"><h4>Past work notes</h4><p class=\"muted\">No matching notes in the archive.</p></div>";
+      }
+      var items = notes.map(function (note) {
+        var text = String(note.text || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return "<li><strong>" + note.id + "</strong> · " + note.train + " car " + note.car
+          + " · " + note.system + "<br>" + text + "</li>";
+      }).join("");
+      return "<div class=\"draft-section\"><h4>Past work notes</h4><ul class=\"past-notes\">" + items + "</ul></div>";
+    }
+
     function draftSection(title, text, pre) {
       if (pre) {
         return "<div class=\"draft-section\"><h4>" + title + "</h4><pre class=\"action-text\">"
@@ -704,6 +725,7 @@
               + draftSection("Crew", row.crew)
               + draftSection("Documentation", row.documentation)
               + draftSection("Action", row.action || "", true)
+              + pastNotes(row)
               + "<p class=\"muted\">Draft status: " + row.status + "</p></article>";
           });
           html += "</div></details>";

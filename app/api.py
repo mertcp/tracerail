@@ -1,4 +1,4 @@
-"""Fleet API. Recommend uses one model call over scored measurements."""
+"""Fleet API. Recommend uses one model call over scored measurements and optional archive notes."""
 
 from datetime import datetime
 from pathlib import Path
@@ -7,12 +7,14 @@ from typing import Optional
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.db import create_tables, get_session
 from app.models import Car, Component, Event, Reading, Recommendation, System, Train
 from app.locations import TRAIN_LOCATIONS
 from app.maintenance_plan import action_text, sections as maintenance_sections
+from app.archive import NOTES
+from app.rag import rag_enabled, retrieve
 from app.recommend import draft
 from app.scoring import assess
 from app.seed import seed
@@ -104,6 +106,11 @@ def health():
     return {"status": "ok"}
 
 
+@app.get("/archive")
+def archive():
+    return {"scan_enabled": rag_enabled(), "notes": len(NOTES)}
+
+
 @app.get("/fleet")
 def fleet(session: Session = Depends(session_scope)):
     components = (
@@ -123,6 +130,8 @@ def maintenance_drafts(session: Session = Depends(session_scope)):
         .options(
             joinedload(Component.system).joinedload(System.car).joinedload(Car.train),
             joinedload(Component.recommendations),
+            selectinload(Component.readings),
+            selectinload(Component.events),
         )
         .filter(Component.state != "healthy")
         .all()
@@ -151,6 +160,8 @@ def maintenance_drafts(session: Session = Depends(session_scope)):
             "window": latest.window if latest else "tonight",
             "status": latest.status if latest else "draft",
             "recommendation_id": latest.id if latest else None,
+            "archive_scan": rag_enabled(),
+            "past_notes": retrieve(component),
         })
     return rows
 
@@ -160,6 +171,8 @@ def asset(component_id: int, session: Session = Depends(session_scope)):
     component = _one(session, component_id)
     body = _asset(component)
     body["maintenance"] = maintenance_sections(component)
+    body["archive_scan"] = rag_enabled()
+    body["past_notes"] = retrieve(component)
     body["readings"] = [
         {"at": reading.recorded_at.isoformat(), "metric": reading.metric, "value": reading.value}
         for reading in sorted(component.readings, key=lambda item: item.recorded_at)

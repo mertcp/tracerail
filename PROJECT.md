@@ -43,7 +43,7 @@ Done means a public GitHub repo and a live URL a stranger can use with no setup.
 - World: UK Regional, 12 trains, doors / brakes / HVAC / traction, about 80 assets. Seed a few obvious degrading trends, including a door on Train 07.
 - Inputs are two measurements per system. Doors: motor current and lock time. Brakes: cylinder pressure and pad distance. HVAC: supply-to-return temperature gap and compressor current. Traction: inverter temperature and phase current. TraceRail scores health and delay risk from those numbers. The model reads the same measurements and decides the maintenance for the upcoming days.
 - Delay risk: failure probability times typical delay minutes. The formula stays visible in the UI.
-- Stack: FastAPI, a simple UI, SQLite or Postgres, one LLM call that returns JSON, TF-IDF for similar assets.
+- Stack: FastAPI, a simple UI, SQLite or Postgres, one LLM call that returns JSON, TF-IDF for similar assets. Optional local TF-IDF scan of the synthetic work-note archive (`TRACERAIL_RAG=0` turns it off).
 - Host: Fly, Railway, or Render so it stays up. Azure is the production story in the README, not the weekend setup.
 - Auth: one Demo entry. No SSO, tenants, or billing.
 - Data: synthetic only. No OEM drawings, logs, suppliers, or vehicle data from work.
@@ -56,7 +56,7 @@ Open the live URL, use the priority queue (location column), open MM-07 door, re
 
 - 3D, CAD, physics, or a simulation engine
 - Real IoT broker, Kafka, Kubernetes
-- Neural remaining-life model, vector database, fine-tuning
+- Neural remaining-life model, vector database, paid embeddings, fine-tuning
 - SSO, multi-tenant billing, crew rostering
 - Full CMMS, RAMS, or document control
 - Real work data
@@ -70,6 +70,7 @@ Freeze features at the end of day 2 if day 3 is short. A live ranked fleet with 
 - [x] API: fleet list, asset detail, ingest event, recommend (`app/api.py`)
 - [x] Scoring: health and delay-risk rank, formula visible in the UI (`app/fleet.html`)
 - [x] AI draft: the model reads the two measurements and decides the upcoming maintenance (`app/recommend.py`). Without `OPENAI_API_KEY` the page drafts from the same numbers.
+- [x] Optional archive scan: TF-IDF over synthetic past work notes (`app/rag.py`, `app/archive.py`).
 - [x] UI: fleet, asset with similar items and if-we-wait, two charts (`app/fleet.html`)
 - [x] README, architecture, curl, and the 8-minute script. Cloud deploy was removed. Deploy again only when Mert asks.
 - [ ] Before calling it finished: warn Mert, then remove agent-only notes (see below)
@@ -89,7 +90,7 @@ Freeze features at the end of day 2 if day 3 is short. A live ranked fleet with 
 1. Failures in service become delay minutes. Maintenance is still calendar-based.
 2. Fleet view. This is a product, not a notebook.
 3. MM-07 door. Health trend and if-we-wait delay minutes.
-4. Click the door on the side view. Accept or edit the draft.
+4. Click the door on the side view. Accept or edit the draft. Past work notes from the archive scan sit with the draft.
 5. Similar assets. This is a pattern, not a one-off.
 6. Charts: hotspot by system.
 7. OpenAPI. A TCMS or depot system posts events here. The engineer stays in control.

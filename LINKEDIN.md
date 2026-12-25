@@ -16,6 +16,7 @@ I built a demo SaaS that turns raw vehicle measurements into a ranked fleet view
 - **Priority queue with depot location**: open an asset; maintenance readiness loads from stored telemetry.  
 - **Transparent scoring**: failure probability × typical delay—visible, not a black box.  
 - **Human gate**: depot engineer accepts or edits the draft; decision persisted in the database.  
+- **Optional archive scan**: local TF-IDF pulls similar past work notes into the draft. Set `TRACERAIL_RAG=0` to skip it.  
 - **Integration story**: OpenAPI for TCMS / depot ingest (`/docs`).
 
 ## Link

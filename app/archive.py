@@ -1,0 +1,96 @@
+"""Synthetic depot work-note archive. No real operator or OEM records."""
+
+# Past jobs a maintainer could look up. Retrieval ranks these against the live asset.
+NOTES = [
+    {
+        "id": "WN-014",
+        "system": "doors",
+        "train": "MM-03",
+        "car": 1,
+        "text": "Lock time climbed past 1.8 s and motor current reached 3.6 A. Door hung open at Riverside. 11 delay minutes. Replaced worn operator brushes. Same door stuck again after nine days.",
+    },
+    {
+        "id": "WN-021",
+        "system": "doors",
+        "train": "MM-08",
+        "car": 2,
+        "text": "Motor current 4.1 A with lock time 2.2 s. Door failed to close at Central. Train held 8 minutes. Night possession: operator overhaul and lock timing check. Held through the next exam.",
+    },
+    {
+        "id": "WN-027",
+        "system": "doors",
+        "train": "MM-11",
+        "car": 2,
+        "text": "Lock time 1.9 s, current still near 3.5 A. Inspected guides within 3 days. No platform hold. Rechecked at the following exam.",
+    },
+    {
+        "id": "WN-033",
+        "system": "doors",
+        "train": "MM-01",
+        "car": 1,
+        "text": "Routine door exam. Current and lock time inside normal. No work beyond lubrication.",
+    },
+    {
+        "id": "WN-041",
+        "system": "brakes",
+        "train": "MM-09",
+        "car": 1,
+        "text": "Cylinder pressure fell to 2.8 bar and pad distance opened to 6 mm. Brake test failed at Northgate. 14 delay minutes. Pads replaced and cylinder leak traced to a union.",
+    },
+    {
+        "id": "WN-044",
+        "system": "brakes",
+        "train": "MM-04",
+        "car": 2,
+        "text": "Pad distance 4.5 mm, pressure still 3.6 bar. Planned pad change within 3 days. No in-service stop.",
+    },
+    {
+        "id": "WN-048",
+        "system": "brakes",
+        "train": "MM-12",
+        "car": 1,
+        "text": "Emergency application check. Pressure and pad distance inside normal. Signed off at depot.",
+    },
+    {
+        "id": "WN-052",
+        "system": "hvac",
+        "train": "MM-05",
+        "car": 2,
+        "text": "Supply-to-return gap dropped to 4.6 C and compressor current rose to 8.8 A. Saloon ran warm on the Harbour run. Filters blocked. Cleaned coils and changed filters.",
+    },
+    {
+        "id": "WN-055",
+        "system": "hvac",
+        "train": "MM-02",
+        "car": 1,
+        "text": "Compressor current 7.2 A, delta-T still 6 C. Filter inspection within 3 days. Passengers reported no heat complaint after the clean.",
+    },
+    {
+        "id": "WN-058",
+        "system": "hvac",
+        "train": "MM-10",
+        "car": 2,
+        "text": "Seasonal HVAC exam. Delta-T and compressor current inside normal.",
+    },
+    {
+        "id": "WN-061",
+        "system": "traction",
+        "train": "MM-02",
+        "car": 1,
+        "text": "Inverter temperature 81 C and phase current 295 A. Traction cut out leaving East Junction. 18 delay minutes. Heatsink cleaned and phase balance restored.",
+    },
+    {
+        "id": "WN-064",
+        "system": "traction",
+        "train": "MM-06",
+        "car": 1,
+        "text": "Inverter 68 C, phase current 260 A. Booked inspection before the next exam. No cut-out.",
+    },
+    {
+        "id": "WN-067",
+        "system": "traction",
+        "train": "MM-12",
+        "car": 1,
+        "text": "Traction exam. Inverter temperature and phase current inside normal.",
+    },
+]
